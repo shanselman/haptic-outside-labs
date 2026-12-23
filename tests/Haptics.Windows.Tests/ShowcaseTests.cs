@@ -166,6 +166,7 @@ public class ShowcaseTests
         ObservationPipeline? started = null;
 
         window.ConfigureVisualDemoMode(true, pipeline => started = pipeline);
+        window.SetComparisonPresentation(false);
 
         Assert.NotNull(started);
         Assert.Equal(Haptics.Core.HapticsMode.ObserveOnly, started.Policy.Config.Mode);
@@ -176,6 +177,7 @@ public class ShowcaseTests
         Assert.False(started.Running);
         Assert.True(window.VisualDemoSwitch.IsChecked);
         Assert.False(window.EngineSwitch.IsEnabled);
+        Assert.False(window.CompareButton.IsEnabled);
         Assert.Contains("Visual demo active", window.StatusText.Text, StringComparison.OrdinalIgnoreCase);
 
         window.IntensitySlider.Value = window.IntensitySlider.Value > 5 ? 3 : 8;
@@ -185,8 +187,10 @@ public class ShowcaseTests
         Assert.False(started.Policy.OutputRouteVerified);
 
         window.ConfigureVisualDemoMode(false, null);
+        window.SetComparisonPresentation(false);
         Assert.False(window.VisualDemoSwitch.IsChecked);
         Assert.True(window.EngineSwitch.IsEnabled);
+        Assert.True(window.CompareButton.IsEnabled);
     });
 
     [Fact]
@@ -207,6 +211,7 @@ public class ShowcaseTests
         Assert.False(window.LabTab.IsEnabled);
         Assert.Equal(Visibility.Hidden, window.ActivityList.Visibility);
         Assert.Equal("Stop comparison", window.CompareButton.Content);
+        Assert.True(window.CompareButton.IsEnabled);
         Assert.True(window.EngineSwitch.IsEnabled); // Off and Stop remain available.
         window.SetComparisonPresentation(false);
         Assert.Equal(Visibility.Visible, window.FeelSettings.Visibility);
@@ -216,6 +221,7 @@ public class ShowcaseTests
         Assert.True(window.LabTab.IsEnabled);
         Assert.Equal(Visibility.Visible, window.ActivityList.Visibility);
         Assert.Equal("Compare styles", window.CompareButton.Content);
+        Assert.True(window.CompareButton.IsEnabled);
     });
 
     [Fact]

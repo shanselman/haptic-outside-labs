@@ -841,7 +841,7 @@ public partial class ShowcaseWindow : Wpf.Ui.Controls.FluentWindow, IExperimentF
         VocabularyPanel.IsEnabled = !comparing;
         StageTab.IsEnabled = !comparing;
         VisualDemoSwitch.IsEnabled = !comparing;
-        CompareButton.IsEnabled = !comparing && !_visualDemo;
+        CompareButton.IsEnabled = comparing || !_visualDemo;
         InspectorTab.IsEnabled = !comparing;
         LabTab.IsEnabled = !comparing;
         ActivityList.Visibility = comparing ? Visibility.Hidden : Visibility.Visible;

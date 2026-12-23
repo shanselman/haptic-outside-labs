@@ -68,6 +68,10 @@ status exit semantics (only FAIL is nonzero); `doctor` may legitimately report B
 runner without the haptics API. `ExperimentHarnessTests` executes the workflow body with inert native stubs
 for exits 1, 2, 3, 4 and a Windows crash code; no haptic-output experiment is needed.
 
+`ShowcaseTests.AccessibilityTogglesAndBlindingDoNotNeedClicks` checks that **Stop comparison** remains
+enabled while the trial details are hidden. The visual-demo test separately checks that comparison
+presentation still disables starting a comparison in visual-demo mode. These tests do not emit haptics.
+
 For the Fluent Showcase, manually check light/dark switching, moving between monitors with different DPI, Tab /
 Shift+Tab through settings and demo controls, menu arrow keys, Inspector/Lab navigation, and closing during a
 comparison. Keep the tray running for the coexistence check: the Showcase must show **The tray has you covered**
